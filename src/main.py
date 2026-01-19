@@ -3,16 +3,16 @@ Created on Jan 9, 2024
 
 Code here, in main.py, runs on every power-up.
 
-You can put anything you like in here, including any utility functions 
-you might want to have access to when connecting to the REPL.  
+You can put anything you like in here, including any utility functions
+you might want to have access to when connecting to the REPL.
 
 If you want to use the SDK, all
 you really need is something like
-      
+
       DemoboardDetect.probe()
       tt = DemoBoard.get()
 
-Then you can 
+Then you can
     # enable test project
     tt.shuttle.tt_um_factory_test.enable()
 
@@ -24,7 +24,7 @@ and play with i/o as desired.
 print("BOOT: Tiny Tapeout SDK")
 import gc
 
-# stash the current value for garbage 
+# stash the current value for garbage
 # collection threshold (is -1/when full, by default)
 GCThreshold = gc.threshold()
 # start very aggressive, to keep thing defragged
@@ -70,7 +70,7 @@ def startup():
 
 def autoClockProject(freqHz:int):
     tt.clock_project_PWM(freqHz)
-    
+
 def stopClocking():
     tt.clock_project_stop()
 
@@ -105,34 +105,34 @@ print(f"tt.sdk_version={tt.version}")
 # end by being so aggressive on collection
 gc.threshold(GCThreshold)
 
-# to run tests easily import a module of interest, as below, and then 
+# to run tests easily import a module of interest, as below, and then
 # run() it
 
 
 def run_testbench_basic():
     import microcotb
-    import examples.basic as test 
+    import examples.basic as test
     test.run()
-    return test 
-    
+    return test
+
 def run_testbench_factorytest():
     import microcotb
-    import examples.tt_um_factory_test as test 
+    import examples.tt_um_factory_test as test
     test.run()
-    return test 
+    return test
 
 def run_testbench_neptune():
     import microcotb
-    import examples.tt_um_psychogenic_neptuneproportional as test 
+    import examples.tt_um_psychogenic_neptuneproportional as test
     test.run()
-    return test 
+    return test
 
 # run_testbench_factorytest()
 # or
 # import examples.tt_um_psychogenic_shaman as test
 # import examples.tt_um_rejunity_sn76489 as test
 # import examples.tt_um_factory_test as test
-# import examples.tt_um_psychogenic_neptuneproportional as test 
+# import examples.tt_um_psychogenic_neptuneproportional as test
 # dut = test.tt_um_psychogenic_neptuneproportional.DUT()
 # import examples.tt_um_rgbled_decoder as test
 # test.run()
