@@ -105,6 +105,15 @@ print(f"tt.sdk_version={tt.version}")
 # end by being so aggressive on collection
 gc.threshold(GCThreshold)
 
+# try to chain load a 2nd main
+try:
+    import main2
+except ImportError:
+    main2=None
+
+if main2 is not None:
+    main2.main(tt)
+
 # to run tests easily import a module of interest, as below, and then
 # run() it
 
